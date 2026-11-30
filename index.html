@@ -151,8 +151,8 @@
   </header>
 
   <div id="clockWrap">
-    <svg id="clock" viewBox="-212 -212 424 424" role="img" aria-label="Clock. Drag the little red hand to change the time."></svg>
-    <div id="hint">👆 Turn the little red hand!</div>
+    <svg id="clock" viewBox="-212 -212 424 424" role="img" aria-label="Clock. Drag the long blue hand to change the time."></svg>
+    <div id="hint">👆 Turn the long blue hand!</div>
   </div>
 
   <div id="caption"><span id="capText" aria-live="polite"></span><div id="announce"></div></div>
@@ -321,12 +321,12 @@ function buildClock() {
       <g id="moonIcon"><path d="M6 -17 A18 18 0 1 0 6 17 A13 13 0 1 1 6 -17 Z" fill="#7b8cde"/><circle cx="16" cy="-12" r="2" fill="#7b8cde"/><circle cx="20" cy="4" r="1.5" fill="#7b8cde"/></g>
     </g>`;
   // Minute hand (long, blue)
-  s += `<g id="minHand" filter="url(#handShadow)"><rect x="-5.5" y="-170" width="11" height="192" rx="5.5" fill="#1c7ed6"/></g>`;
+  s += `<g id="minHand" filter="url(#handShadow)"><rect x="-5.5" y="-170" width="11" height="192" rx="5.5" fill="#1c7ed6"/>
+      <circle cy="-96" r="15" fill="#1c7ed6" class="knobpulse"/>
+      <circle cy="-96" r="13" fill="#4dabf7" stroke="#fff" stroke-width="3.5"/></g>`;
   // Hour hand (short, red) with a big round knob to grab
   s += `<g id="hourHand" filter="url(#handShadow)">
       <path d="M-10 12 V-84 L0 -112 L10 -84 V12 A10 10 0 0 1 -10 12 Z" fill="#e03131" stroke="#e03131" stroke-width="2" stroke-linejoin="round"/>
-      <circle cy="-58" r="22" fill="#e03131" class="knobpulse"/>
-      <circle cy="-58" r="19" fill="#ff6b6b" stroke="#fff" stroke-width="4"/>
     </g>`;
   s += '<circle r="15" fill="#1f2a44"/><circle r="5" fill="#fff"/>';
   $('clock').innerHTML = s;
@@ -1108,11 +1108,7 @@ function setupDrag() {
     const radius = Math.min(rect.width, rect.height) / 2;
     const { ang, dist } = angleOf(e, rect);
     if (dist > radius * 1.02) return;
-    const t = tod();
-    const hourA = (t / 720) * 360, minA = (t % 60) * 6;
-    let mode = 'hour';
-    if (dist > radius * 0.6 && Math.abs(angDiff(ang, minA)) < 18 && Math.abs(angDiff(ang, hourA)) > 14) mode = 'minute';
-    drag = { id: e.pointerId, last: ang, mode, rect, radius };
+    drag = { id: e.pointerId, last: ang, rect, radius };
     try { svg.setPointerCapture(e.pointerId); } catch (err) {}
     svg.style.cursor = 'grabbing';
     el.hint.classList.add('gone');
@@ -1124,7 +1120,7 @@ function setupDrag() {
     if (dist < drag.radius * 0.08) return; // too near the middle to tell the direction
     const d = angDiff(ang, drag.last);
     drag.last = ang;
-    setMinutes(M + (drag.mode === 'minute' ? d / 6 : d * 2));
+    setMinutes(M + d / 6); // one full turn of the minute hand = one hour
   });
   const end = (e) => { if (drag && e.pointerId === drag.id) { drag = null; svg.style.cursor = 'grab'; } };
   svg.addEventListener('pointerup', end);
