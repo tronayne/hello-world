@@ -2,8 +2,8 @@
 
 A simple learn-the-time app for iPad. It runs in Safari and works best in portrait.
 
-- Turn the **little red hand** with a finger. The long blue minute hand moves with it.
-- Each time the hand passes an o'clock, the app chimes and says the time, for example *"Eleven o'clock in the morning"*. The clock counts the full 24 hours, so going round twice takes you from morning to night.
+- Turn the **long blue minute hand** with a finger (there's a small button on it to grab). The red hour hand moves along slowly with it, as on a real clock.
+- Each time the hand passes an o'clock, the app chimes and says the time, for example *"Eleven o'clock in the morning"*. The clock counts the full 24 hours, so one turn of the minute hand is one hour.
 - Tap the time at the top to hear the exact time ("quarter past seven in the morning").
 - **Now** jumps to the real time. 🔊 turns the sound on or off.
 - Below the clock, a picture shows the day: asleep, getting dressed, brushing teeth, walking to school through the blue gate, playing, dinner, iPad time, bath, pyjamas, a bedtime story, and lights out. The sky changes from day to night.
